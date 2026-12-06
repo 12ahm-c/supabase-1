@@ -47,7 +47,7 @@ export function DeviceLinkPage() {
   const [unlinkError, setUnlinkError] = useState<string | null>(null);
 
   const onWindows = isWindowsBrowser();
-  const agentInstallerUrl = ((import.meta.env.VITE_AGENT_INSTALLER_URL as string | undefined) || '/downloads/SmartPCTechnicianSetup-1.0.15.exe').trim();
+  const agentInstallerUrl = ((import.meta.env.VITE_AGENT_INSTALLER_URL as string | undefined) || '/downloads/SmartPCTechnicianSetup-1.0.16.exe').trim();
 
   useEffect(() => {
     let active = true;

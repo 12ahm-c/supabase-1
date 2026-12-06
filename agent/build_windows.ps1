@@ -14,7 +14,7 @@ try {
     $configPath = Join-Path $buildDir 'agent-config.json'
     $buildConfigModule = Join-Path $buildDir 'agent_build_config.py'
     $downloadDir = Join-Path $PSScriptRoot '..\frontend\public\downloads'
-    $installerVersion = '1.0.15'
+    $installerVersion = '1.0.16'
     $packageDir = Join-Path $buildDir "SmartPCTechnicianSetup-$installerVersion"
     $installerScript = Join-Path $PSScriptRoot 'installer\SmartPCTechnicianSetup.iss'
     $installerCompiler = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'
@@ -55,11 +55,13 @@ try {
     $packageRuntimeDir = Join-Path $packageDir '_internal'
     New-Item -ItemType Directory -Force -Path $packageRuntimeDir | Out-Null
     Copy-Item -Path (Join-Path $runtimeDir '*') -Destination $packageRuntimeDir -Recurse -Force
+    Copy-Item -LiteralPath $configPath -Destination (Join-Path $packageDir 'agent-config.json') -Force
+    $buildId = (Get-FileHash -LiteralPath (Join-Path $packageDir 'SmartPCTechnicianSetup.exe') -Algorithm SHA256).Hash.Substring(0, 16).ToLowerInvariant()
     $smoke = Start-Process -FilePath (Join-Path $packageDir 'SmartPCTechnicianSetup.exe') -ArgumentList '--smoke-test' -WorkingDirectory $packageDir -WindowStyle Hidden -PassThru
     if (-not $smoke.WaitForExit(30000)) { $smoke.Kill(); throw 'Packaged startup and metric collection smoke test timed out.' }
     if ($smoke.ExitCode -ne 0) { throw "Packaged startup and metric collection smoke test failed: $($smoke.ExitCode)." }
 
-    & $installerCompiler "/DAppVersion=$installerVersion" $installerScript
+    & $installerCompiler "/DAppVersion=$installerVersion" "/DAppBuildId=$buildId" $installerScript
     if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed to build the Windows installer.' }
     if (-not (Test-Path -LiteralPath $installerOutput)) { throw 'Inno Setup did not produce the single-file installer.' }
 
