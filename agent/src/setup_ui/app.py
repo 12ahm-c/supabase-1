@@ -226,11 +226,27 @@ def run_gui(initial_code: str | None = None) -> None:
     import tkinter as tk
     from tkinter import messagebox
 
+    # Show a responsive window before initializing local metadata and the HTTP client.
+    root = tk.Tk()
+    root.title("Smart PC Technician")
+    root.geometry("420x150")
+    root.resizable(False, False)
+    root.configure(bg="#0d1422")
+    tk.Label(
+        root,
+        text="Starting Smart PC Technician...",
+        bg="#0d1422",
+        fg="#f7f8fc",
+        font=("Segoe UI", 14, "bold"),
+    ).pack(expand=True)
+    root.update_idletasks()
+
     config = AgentConfig.from_env()
     client = LinkingClient(config=config)
     info = detect_windows_device_info(config.agent_version)
+    for child in root.winfo_children():
+        child.destroy()
 
-    root = tk.Tk()
     root.title("TECH - Smart PC Technician")
     root.geometry("760x820")
     root.minsize(560, 600)

@@ -14,7 +14,7 @@ try {
     $configPath = Join-Path $buildDir 'agent-config.json'
     $buildConfigModule = Join-Path $buildDir 'agent_build_config.py'
     $downloadDir = Join-Path $PSScriptRoot '..\frontend\public\downloads'
-    $installerVersion = '1.0.16'
+    $installerVersion = '1.0.17'
     $packageDir = Join-Path $buildDir "SmartPCTechnicianSetup-$installerVersion"
     $installerScript = Join-Path $PSScriptRoot 'installer\SmartPCTechnicianSetup.iss'
     $installerCompiler = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'

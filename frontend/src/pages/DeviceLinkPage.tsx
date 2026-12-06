@@ -40,6 +40,8 @@ export function DeviceLinkPage() {
   const [requestError, setRequestError] = useState<string | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [installerDownloadStarted, setInstallerDownloadStarted] = useState(false);
+  const [agentLaunchAttempted, setAgentLaunchAttempted] = useState(false);
+  const [codeCopied, setCodeCopied] = useState(false);
   const [setupStep, setSetupStep] = useState<1 | 2>(1);
   const [confirmUnlink, setConfirmUnlink] = useState(false);
   const [unlinkConsent, setUnlinkConsent] = useState(false);
@@ -47,7 +49,7 @@ export function DeviceLinkPage() {
   const [unlinkError, setUnlinkError] = useState<string | null>(null);
 
   const onWindows = isWindowsBrowser();
-  const agentInstallerUrl = ((import.meta.env.VITE_AGENT_INSTALLER_URL as string | undefined) || '/downloads/SmartPCTechnicianSetup-1.0.16.exe').trim();
+  const agentInstallerUrl = ((import.meta.env.VITE_AGENT_INSTALLER_URL as string | undefined) || '/downloads/SmartPCTechnicianSetup-1.0.17.exe').trim();
 
   useEffect(() => {
     let active = true;
@@ -75,6 +77,8 @@ export function DeviceLinkPage() {
 
   async function handleGenerateCode() {
     setRequestError(null);
+    setAgentLaunchAttempted(false);
+    setCodeCopied(false);
     if (!consentChecked) {
       setRequestError('Please confirm the data collection consent before generating a pairing code.');
       return;
@@ -93,7 +97,18 @@ export function DeviceLinkPage() {
     if (!linkRequest) return;
     const uri = new URL('smartpctechnician://link');
     uri.searchParams.set('code', linkRequest.linkingCode);
+    setAgentLaunchAttempted(true);
     window.location.assign(uri.toString());
+  }
+
+  async function copyLinkingCode() {
+    if (!linkRequest) return;
+    try {
+      await navigator.clipboard.writeText(linkRequest.linkingCode);
+      setCodeCopied(true);
+    } catch {
+      setCodeCopied(false);
+    }
   }
 
   async function handleUnlink() {
@@ -182,7 +197,7 @@ export function DeviceLinkPage() {
               ) : (
                 <div className="pair-note" role="status">Open this page on your Windows 11 computer to download the assistant.</div>
               )}
-              {installerDownloadStarted && <p className="pair-download-hint" role="status">Download started. Open it from your browser’s downloads and complete the installation.</p>}
+              {installerDownloadStarted && <p className="pair-download-hint" role="status">Your browser saves the installer for security. Open Downloads (Ctrl+J in Chrome or Edge), then open the installer to finish setup.</p>}
               <button type="button" className="pair-text-button" onClick={() => setSetupStep(2)}>
                 Already installed the assistant? Continue here
               </button>
@@ -209,7 +224,14 @@ export function DeviceLinkPage() {
                 <div className="pair-code-panel">
                   <p>Pairing code</p>
                   <div className="pair-code" data-testid="linking-code">{linkRequest.linkingCode}</div>
-                  <button type="button" className="pair-button" onClick={openAgentForLinking}>Open assistant and connect</button>
+                  <button type="button" className="pair-text-button" onClick={() => void copyLinkingCode()}>
+                    {codeCopied ? 'Code copied' : 'Copy pairing code'}
+                  </button>
+                  <button type="button" className="pair-button" disabled={agentLaunchAttempted} onClick={openAgentForLinking}>
+                    {agentLaunchAttempted ? 'Starting assistant…' : 'Open assistant and connect'}
+                  </button>
+                  {agentLaunchAttempted && <p className="pair-download-hint" role="status">Starting the assistant. If no window appears after a short wait, open Smart PC Technician Agent from the Windows Start menu and enter this code.</p>}
+                  {agentLaunchAttempted && <p className="pair-download-hint" role="status">If the assistant did not open, launch Smart PC Technician Agent from the Windows Start menu and enter the pairing code above.</p>}
                   <p className="pair-expiry">
                     {remainingSeconds > 0 ? `Code expires in ${minutes}:${seconds}. Waiting for the assistant…` : 'This code has expired. Create a new one to continue.'}
                   </p>
