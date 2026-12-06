@@ -1,0 +1,13 @@
+[project]
+name = "smart-pc-technician-agent"
+version = "1.0.0"
+description = "Windows 11 Companion Agent for Smart PC Technician (Phase 2)"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "psutil>=5.9.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+{
+  "name": "TECH — Smart PC Technician",
+  "short_name": "TECH",
+  "description": "Monitor and troubleshoot your Windows computer with Smart PC Technician.",
+  "start_url": "/",
+  "display": "standalone",
+  "dir": "ltr",
+  "lang": "en",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    { "src": "/icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

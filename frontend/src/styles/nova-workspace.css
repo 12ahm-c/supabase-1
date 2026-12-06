@@ -1,0 +1,1809 @@
+/* ==========================================================================
+   NOVA Signed-In Workspace — App Shell, Chat, Settings & Navigation
+   ========================================================================== */
+
+.app-shell-nova {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 74px minmax(0, 1fr);
+  min-height: 100dvh;
+  overflow-x: clip;
+  color: var(--nova-text);
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(46, 74, 159, 0.22), transparent 46%),
+    radial-gradient(ellipse at 10% 85%, rgba(38, 102, 158, 0.14), transparent 36%),
+    radial-gradient(ellipse at 90% 15%, rgba(62, 76, 175, 0.12), transparent 34%),
+    var(--nova-bg);
+}
+
+/* ==========================================================================
+   Top Navigation Bar (Zero overlap at all breakpoints)
+   ========================================================================== */
+
+.app-shell-nova .app-topbar {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 74px;
+  padding: 0 clamp(1rem, 3.5vw, 3rem);
+  border-bottom: 1px solid rgba(148, 165, 224, 0.14);
+  background: rgba(7, 11, 24, 0.78);
+  backdrop-filter: blur(18px);
+}
+
+.topbar-left-group {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.app-shell-nova .nova-shell-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #f8f7fb;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.app-shell-nova .nova-shell-brand svg {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 10px rgba(126, 154, 255, 0.55));
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.28rem;
+  border: 1px solid rgba(148, 165, 224, 0.14);
+  border-radius: 999px;
+  background: rgba(15, 21, 42, 0.65);
+}
+
+.topbar-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--nova-muted);
+  font-size: 0.84rem;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.topbar-nav-link svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.topbar-nav-link:hover {
+  color: #ffffff;
+  background: rgba(112, 134, 224, 0.12);
+}
+
+.topbar-nav-link.active {
+  color: #ffffff;
+  background: rgba(65, 102, 232, 0.22);
+  border-color: rgba(142, 168, 255, 0.35);
+}
+
+.topbar-right-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+}
+
+.app-shell-nova .device-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 38px;
+  max-width: 260px;
+  padding: 0.38rem 0.85rem;
+  border: 1px solid var(--nova-border);
+  border-radius: 999px;
+  color: #eff1fa;
+  background: rgba(21, 28, 50, 0.78);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.app-shell-nova .device-chip:hover {
+  border-color: var(--nova-border-strong);
+  background: rgba(31, 41, 72, 0.85);
+}
+
+.app-shell-nova .device-chip > svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: var(--nova-ice);
+}
+
+.app-shell-nova .device-chip-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-shell-nova .device-chip-separator {
+  color: var(--nova-subtle);
+}
+
+.app-shell-nova .device-chip-status {
+  color: var(--nova-muted);
+}
+
+.app-shell-nova .device-chip i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #8792ab;
+}
+
+.app-shell-nova .device-chip.device-online i {
+  background: var(--nova-success);
+  box-shadow: 0 0 10px rgba(102, 224, 168, 0.65);
+}
+
+.app-shell-nova .device-chip.device-stale i {
+  background: var(--nova-warning);
+}
+
+.app-shell-nova .icon-action {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(148, 165, 224, 0.18);
+  border-radius: 50%;
+  color: #cdd2e4;
+  background: rgba(24, 32, 58, 0.68);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.app-shell-nova .icon-action:hover,
+.app-shell-nova .icon-action.active {
+  color: #ffffff;
+  border-color: var(--nova-border-strong);
+  background: rgba(58, 76, 138, 0.42);
+}
+
+.app-shell-nova .icon-action svg {
+  width: 19px;
+  height: 19px;
+}
+
+.app-shell-nova .account-action {
+  background: linear-gradient(145deg, rgba(46, 61, 108, 0.85), rgba(26, 34, 62, 0.9));
+  border-color: rgba(142, 168, 255, 0.34);
+  color: #f7f8ff;
+}
+
+.app-shell-nova .account-initials {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.account-menu-wrap {
+  position: relative;
+}
+
+.account-popover {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  right: 0;
+  z-index: 60;
+  width: 260px;
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  border: 1px solid var(--nova-border-strong);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(22, 30, 56, 0.99), rgba(13, 19, 36, 0.99));
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+}
+
+.account-popover-user {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.45rem 0.55rem 0.65rem;
+  border-bottom: 1px solid rgba(148, 165, 224, 0.16);
+}
+
+.account-popover-user strong {
+  color: var(--nova-text);
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-popover-user span {
+  color: var(--nova-muted);
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-popover-links {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.account-popover-links > a,
+.account-popover-links > button,
+.account-popover-signout {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 0;
+  border-radius: 10px;
+  color: #e4e7f5;
+  background: transparent;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.account-popover-links > a:hover,
+.account-popover-links > button:hover {
+  background: rgba(110, 132, 224, 0.16);
+  color: #ffffff;
+}
+
+.account-popover-signout {
+  margin-top: 0.2rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(148, 165, 224, 0.16);
+  border-radius: 0 0 10px 10px;
+  color: #ff9ea8;
+}
+
+.account-popover-signout:hover {
+  background: rgba(220, 58, 78, 0.14);
+  color: #ffc6cc;
+}
+
+.account-popover svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+   Main Content Area
+   ========================================================================== */
+
+.app-shell-nova .app-main {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1rem, 4vw, 3.5rem) 2.5rem;
+}
+
+.app-shell-nova .app-main > section {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   Chat Home (/chat)
+   ========================================================================== */
+
+.app-shell-nova .chat-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.app-shell-nova .chat-page-home {
+  max-width: 1240px !important;
+  min-height: calc(100dvh - 150px);
+  justify-content: center;
+  gap: 1.4rem;
+}
+
+.nova-orb-emblem {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 0.65rem;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 28px rgba(98, 148, 255, 0.42));
+}
+
+.nova-orb-emblem svg {
+  width: 100%;
+  height: 100%;
+}
+
+.app-shell-nova .chat-page-home .chat-page-heading {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 780px;
+}
+
+.app-shell-nova .chat-page-home .chat-kicker {
+  color: #d6c5b3;
+  letter-spacing: 0.16em;
+  font-size: 0.76rem;
+}
+
+.app-shell-nova .chat-page-home h1 {
+  margin: 0.45rem 0 0.65rem;
+  color: var(--nova-heading);
+  font-family: var(--nova-font-serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.app-shell-nova .chat-page-home .chat-page-heading p {
+  max-width: 660px;
+  margin: 0 auto;
+  color: #cfd4e6;
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  line-height: 1.6;
+}
+
+.app-shell-nova .chat-page-home .chat-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 340px);
+  align-items: start;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  width: 100%;
+}
+
+.app-shell-nova .chat-page-home .chat-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.app-shell-nova .chat-composer-modern {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(137, 159, 255, 0.55);
+  border-radius: 20px;
+  background: rgba(12, 18, 36, 0.88);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(82, 109, 238, 0.12);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.app-shell-nova .chat-composer-modern:focus-within {
+  border-color: rgba(142, 168, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(82, 118, 245, 0.2), 0 18px 46px rgba(0, 0, 0, 0.3);
+}
+
+.app-shell-nova .chat-composer-modern textarea {
+  grid-column: 2;
+  width: 100%;
+  min-height: 44px;
+  max-height: 180px;
+  padding: 0.55rem 0.25rem;
+  border: 0;
+  outline: none;
+  resize: none;
+  color: var(--nova-text);
+  background: transparent;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.app-shell-nova .chat-composer-modern textarea::placeholder {
+  color: #9ba3bc;
+}
+
+.app-shell-nova .chat-add-button {
+  grid-column: 1;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(148, 165, 224, 0.25);
+  border-radius: 12px;
+  color: #c5cbe0;
+  background: rgba(25, 34, 62, 0.55);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.app-shell-nova .chat-add-button:hover,
+.app-shell-nova .chat-add-button.active {
+  color: #ffffff;
+  border-color: var(--nova-border-strong);
+  background: rgba(65, 92, 185, 0.3);
+}
+
+.app-shell-nova .chat-add-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.app-shell-nova .chat-send-button {
+  grid-column: 3;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--nova-blue), var(--nova-blue-deep));
+  box-shadow: 0 6px 18px rgba(48, 86, 226, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.app-shell-nova .chat-send-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.app-shell-nova .chat-send-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.app-shell-nova .chat-send-button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-shell-nova .chat-action-menu {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 0;
+  z-index: 25;
+  width: min(290px, 90vw);
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--nova-border-strong);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(22, 30, 56, 0.99), rgba(13, 19, 36, 0.99));
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+
+.app-shell-nova .chat-action-menu button,
+.app-shell-nova .chat-action-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.62rem 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  color: var(--nova-text);
+  background: transparent;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-shell-nova .chat-action-menu button:hover,
+.app-shell-nova .chat-action-menu a:hover {
+  background: rgba(110, 132, 224, 0.18);
+}
+
+.app-shell-nova .chat-action-menu svg {
+  width: 18px;
+  height: 18px;
+  color: var(--nova-ice);
+}
+
+.app-shell-nova .chat-composer-stack {
+  position: relative;
+  width: 100%;
+}
+
+.app-shell-nova .chat-home-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.app-shell-nova .chat-suggestion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(155, 167, 221, 0.26);
+  border-radius: 999px;
+  color: #eff1fa;
+  background: rgba(23, 30, 54, 0.76);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.app-shell-nova .chat-suggestion:hover {
+  transform: translateY(-1px);
+  border-color: rgba(145, 158, 255, 0.65);
+  background: rgba(49, 62, 112, 0.68);
+}
+
+.app-shell-nova .chat-home-recent {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(153, 165, 217, 0.16);
+}
+
+.app-shell-nova .chat-home-recent h2 {
+  margin: 0 0 0.25rem;
+  color: var(--nova-text);
+  font-size: 0.96rem;
+  font-weight: 650;
+}
+
+.app-shell-nova .chat-home-recent > p {
+  margin: 0;
+  color: var(--nova-muted);
+  font-size: 0.9rem;
+}
+
+.app-shell-nova .chat-home-recent-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.4rem;
+  border-radius: 10px;
+  color: #e8e9f5;
+  font-size: 0.92rem;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.app-shell-nova .chat-home-recent-item:hover {
+  background: rgba(110, 132, 224, 0.1);
+  color: #b8c6ff;
+}
+
+.app-shell-nova .chat-home-recent-item small {
+  color: var(--nova-subtle);
+  white-space: nowrap;
+}
+
+/* Computer Status Card (Right column on desktop) */
+.app-shell-nova .chat-pc-status {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.35rem;
+  border: 1px solid rgba(146, 161, 225, 0.28);
+  border-radius: 22px;
+  color: var(--nova-text);
+  background: linear-gradient(155deg, rgba(24, 32, 58, 0.94), rgba(13, 19, 38, 0.95));
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+}
+
+.app-shell-nova .chat-pc-status-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.app-shell-nova .chat-pc-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--nova-ice);
+  background: rgba(100, 118, 207, 0.16);
+}
+
+.app-shell-nova .chat-pc-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.app-shell-nova .chat-pc-status-heading h2 {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 650;
+}
+
+.app-shell-nova .chat-pc-status-heading small,
+.app-shell-nova .chat-pc-sync,
+.app-shell-nova .chat-pc-measured {
+  color: var(--nova-muted);
+}
+
+.app-shell-nova .chat-pc-status-heading small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+}
+
+.app-shell-nova .chat-pc-connection {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--nova-success);
+}
+
+.app-shell-nova .chat-pc-connection.stale {
+  color: var(--nova-warning);
+}
+
+.app-shell-nova .chat-pc-connection.offline {
+  color: var(--nova-danger);
+}
+
+.app-shell-nova .chat-pc-connection i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.app-shell-nova .chat-pc-sync {
+  margin: -0.45rem 0 0;
+  font-size: 0.82rem;
+}
+
+.app-shell-nova .chat-pc-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(153, 165, 217, 0.16);
+  border-bottom: 1px solid rgba(153, 165, 217, 0.16);
+}
+
+.app-shell-nova .chat-pc-metrics > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.58rem 0.8rem;
+  border-radius: 11px;
+  background: rgba(10, 15, 30, 0.52);
+  border: 1px solid rgba(148, 165, 224, 0.14);
+}
+
+.app-shell-nova .chat-pc-metrics span {
+  color: var(--nova-muted);
+  font-size: 0.82rem;
+  font-weight: 550;
+}
+
+.app-shell-nova .chat-pc-metrics b {
+  color: var(--nova-text);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.app-shell-nova .chat-pc-measured {
+  font-size: 0.76rem;
+}
+
+.app-shell-nova .chat-pc-details {
+  color: var(--nova-ice);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.app-shell-nova .chat-pc-details:hover {
+  color: #ffffff;
+}
+
+.app-shell-nova .chat-privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(153, 165, 217, 0.13);
+  color: var(--nova-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.app-shell-nova .chat-privacy-note svg {
+  width: 17px;
+  height: 17px;
+  color: var(--nova-teal);
+  flex: 0 0 auto;
+}
+
+.app-shell-nova .chat-error {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--nova-danger-border);
+  border-radius: 14px;
+  color: #ffc2c8;
+  background: var(--nova-danger-bg);
+}
+
+/* ==========================================================================
+   Active Chat Session (/chat/:sessionId)
+   ========================================================================== */
+
+.app-shell-nova .chat-page-session {
+  max-width: 1240px !important;
+  height: calc(100dvh - 134px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 320px);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  column-gap: clamp(1.25rem, 3vw, 2.75rem);
+  row-gap: 0.85rem;
+}
+
+.app-shell-nova .chat-page-session .chat-page-heading {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(153, 165, 217, 0.16);
+}
+
+.app-shell-nova .chat-page-session .chat-page-heading h1 {
+  margin: 0.25rem 0 0;
+  color: var(--nova-heading);
+  font-family: var(--nova-font-serif);
+  font-size: clamp(1.55rem, 2.3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.app-shell-nova .chat-page-session .chat-page-heading p {
+  margin: 0.2rem 0 0;
+  color: var(--nova-muted);
+  font-size: 0.9rem;
+}
+
+.chat-conversation-controls {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chat-conversation-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  width: min(340px, 85vw);
+  max-height: 380px;
+  overflow: auto;
+  padding: 0.45rem;
+  border: 1px solid var(--nova-border-strong);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(22, 30, 56, 0.99), rgba(13, 19, 36, 0.99));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.44);
+}
+
+.chat-conversation-list a {
+  display: grid;
+  gap: 0.18rem;
+  padding: 0.68rem 0.78rem;
+  border-radius: 10px;
+  color: var(--nova-text);
+}
+
+.chat-conversation-list a:hover,
+.chat-conversation-list a[aria-current='page'] {
+  background: rgba(106, 124, 210, 0.2);
+}
+
+.chat-conversation-list a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.88rem;
+}
+
+.chat-conversation-list a small,
+.chat-conversation-list p {
+  color: var(--nova-subtle);
+  font-size: 0.76rem;
+  margin: 0.4rem;
+}
+
+.app-shell-nova .chat-page-session .chat-workspace,
+.app-shell-nova .chat-page-session .chat-primary {
+  display: contents;
+}
+
+.app-shell-nova .chat-page-session .chat-transcript {
+  grid-column: 1;
+  grid-row: 2;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 0.4rem 0.4rem 1rem 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(140, 153, 214, 0.45) transparent;
+  scrollbar-width: thin;
+}
+
+.app-shell-nova .chat-page-session .chat-composer-stack {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.app-shell-nova .chat-page-session .chat-pc-status {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: start;
+}
+
+.app-shell-nova .chat-page-session .chat-privacy-note {
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+
+.app-shell-nova .chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.app-shell-nova .chat-user {
+  flex-direction: row-reverse;
+}
+
+.app-shell-nova .chat-avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #dce4ff;
+  background: rgba(65, 92, 185, 0.35);
+  border: 1px solid rgba(142, 168, 255, 0.3);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.app-shell-nova .technician-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0.48rem;
+  border-radius: 50%;
+  color: var(--nova-ice);
+  background: rgba(108, 128, 221, 0.18);
+  border: 1px solid rgba(142, 168, 255, 0.25);
+}
+
+.app-shell-nova .technician-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-shell-nova .chat-message-body {
+  min-width: 0;
+  max-width: min(88%, 840px);
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(148, 165, 224, 0.2);
+  border-radius: 18px;
+  color: var(--nova-text);
+  background: linear-gradient(150deg, rgba(24, 32, 58, 0.94), rgba(15, 21, 41, 0.96));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.app-shell-nova .chat-user .chat-message-body {
+  border-color: rgba(114, 140, 245, 0.35);
+  border-radius: 18px 18px 5px 18px;
+  background: linear-gradient(135deg, rgba(49, 68, 128, 0.88), rgba(32, 46, 90, 0.92));
+}
+
+.app-shell-nova .chat-message-body > strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--nova-ice);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.app-shell-nova .chat-user .chat-message-body > strong {
+  color: #d6e1ff;
+}
+
+.app-shell-nova .formatted-answer {
+  display: grid;
+  gap: 0.65rem;
+  color: var(--nova-text);
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+
+.app-shell-nova .formatted-answer > p {
+  margin: 0;
+  font-size: 0.98rem;
+  white-space: pre-wrap;
+}
+
+.app-shell-nova .formatted-answer h3,
+.app-shell-nova .formatted-answer h4,
+.app-shell-nova .formatted-answer h5 {
+  margin: 0.35rem 0 0;
+  color: var(--nova-heading);
+  font-family: var(--nova-font-serif);
+}
+
+.app-shell-nova .formatted-answer ul,
+.app-shell-nova .formatted-answer ol {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-inline-start: 1.4rem;
+}
+
+.app-shell-nova .formatted-answer code {
+  padding: 0.12em 0.38em;
+  border: 1px solid rgba(158, 169, 224, 0.2);
+  border-radius: 6px;
+  color: #bcd7ff;
+  background: rgba(10, 15, 31, 0.5);
+  font-family: var(--nova-font-mono);
+  font-size: 0.88em;
+}
+
+.app-shell-nova .chat-confidence,
+.app-shell-nova .chat-evidence {
+  margin-top: 0.75rem;
+  color: var(--nova-muted);
+  font-size: 0.84rem;
+}
+
+.app-shell-nova .chat-evidence {
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(148, 165, 224, 0.18);
+}
+
+.app-shell-nova .chat-confidence b,
+.app-shell-nova .chat-evidence summary,
+.app-shell-nova .chat-message-links a {
+  color: var(--nova-ice);
+  cursor: pointer;
+}
+
+.app-shell-nova .chat-evidence-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 0.55rem;
+}
+
+.app-shell-nova .chat-message-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.app-shell-nova .chat-thinking {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+  color: var(--nova-muted);
+}
+
+.app-shell-nova .chat-generating-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.app-shell-nova .chat-generating-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--nova-ice);
+  animation: chat-generation-pulse 1.1s ease-in-out infinite;
+}
+
+.app-shell-nova .chat-generating-dots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.app-shell-nova .chat-generating-dots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.app-shell-nova .chat-stream-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-inline-start: 3px;
+  vertical-align: -0.18em;
+  border-radius: 2px;
+  background: var(--nova-ice);
+  animation: chat-cursor-blink 0.85s steps(2, end) infinite;
+}
+
+@keyframes chat-generation-pulse {
+  50% {
+    opacity: 0.32;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes chat-cursor-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.chat-workspace-results {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+  border: 1px solid rgba(142, 168, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(9, 14, 29, 0.55);
+}
+
+.chat-workspace-results-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--nova-text);
+  font-size: 0.88rem;
+}
+
+.chat-workspace-results-heading span {
+  color: var(--nova-subtle);
+  font-size: 0.8rem;
+}
+
+.chat-workspace-result {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(148, 165, 224, 0.16);
+  border-radius: 11px;
+  background: rgba(20, 28, 52, 0.72);
+}
+
+.chat-workspace-result > div {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 0.22rem;
+}
+
+.chat-workspace-result code {
+  overflow-wrap: anywhere;
+  color: var(--nova-muted);
+  font: 0.78rem/1.45 var(--nova-font-mono);
+}
+
+.chat-workspace-result pre {
+  max-height: 110px;
+  overflow: auto;
+  margin: 0.3rem 0 0;
+  padding: 0.5rem;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #cdd5eb;
+  background: rgba(0, 0, 0, 0.25);
+  font: 0.75rem/1.45 var(--nova-font-mono);
+}
+
+.chat-workspace-result button {
+  flex: 0 0 auto;
+  border: 1px solid rgba(142, 168, 255, 0.38);
+  border-radius: 9px;
+  padding: 0.42rem 0.75rem;
+  color: #dbe4ff;
+  background: rgba(58, 86, 198, 0.24);
+  cursor: pointer;
+}
+
+.chat-action-proposal {
+  margin-top: 0.9rem;
+  border: 1px solid var(--nova-warning-border);
+  border-radius: 16px;
+  padding: 1rem;
+  background: linear-gradient(145deg, rgba(107, 75, 27, 0.2), rgba(16, 23, 44, 0.88));
+}
+
+.chat-action-proposal > div {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.chat-action-kicker {
+  color: var(--nova-warning);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.chat-action-proposal h3,
+.chat-action-proposal p {
+  margin: 0;
+}
+
+.chat-action-proposal code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #dce3f5;
+  font: 0.8rem/1.45 var(--nova-font-mono);
+}
+
+.chat-action-proposal > div > div:not(.chat-action-approval-buttons) {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.chat-action-proposal > div > div > b {
+  color: var(--nova-muted);
+  font-size: 0.75rem;
+}
+
+.chat-action-approval-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding-top: 0.45rem;
+}
+
+.chat-action-approval-buttons button {
+  border: 1px solid var(--nova-border);
+  border-radius: 10px;
+  padding: 0.55rem 0.95rem;
+  color: var(--nova-text);
+  background: rgba(20, 28, 52, 0.85);
+  cursor: pointer;
+}
+
+.chat-action-approval-buttons button:last-child {
+  border-color: rgba(145, 178, 255, 0.55);
+  color: #ffffff;
+  background: linear-gradient(125deg, var(--nova-blue), var(--nova-blue-deep));
+  font-weight: 650;
+}
+
+/* ==========================================================================
+   Settings Modal & Settings History Page (Accordion clip bug FIXED)
+   ========================================================================== */
+
+.settings-modal-backdrop {
+  position: fixed;
+  z-index: 150;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vh, 2rem);
+  background: rgba(4, 8, 19, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.settings-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: min(800px, 88dvh);
+  overflow: hidden;
+  border: 1px solid rgba(142, 168, 255, 0.36);
+  border-radius: 24px;
+  color: var(--nova-text);
+  background: linear-gradient(155deg, rgba(25, 33, 58, 0.99), rgba(13, 19, 36, 0.99));
+  box-shadow: 0 32px 100px rgba(0, 0, 0, 0.55);
+}
+
+.settings-modal-header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.3rem 1.5rem 1.05rem;
+  border-bottom: 1px solid rgba(148, 165, 224, 0.16);
+}
+
+.settings-modal-header h1 {
+  margin: 0.2rem 0 0.25rem;
+  color: var(--nova-heading);
+  font-family: var(--nova-font-serif);
+  font-size: clamp(1.55rem, 2.8vw, 2rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.settings-modal-header p {
+  margin: 0;
+  color: var(--nova-muted);
+  font-size: 0.9rem;
+}
+
+.settings-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.settings-home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--nova-border);
+  border-radius: 11px;
+  color: var(--nova-text);
+  background: rgba(35, 46, 82, 0.6);
+  font-size: 0.84rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.settings-home-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.settings-home-button:hover {
+  background: rgba(65, 86, 152, 0.45);
+  border-color: var(--nova-border-strong);
+}
+
+.settings-modal-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--nova-border);
+  border-radius: 11px;
+  color: var(--nova-text);
+  background: rgba(35, 46, 82, 0.6);
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.settings-modal-close:hover {
+  background: rgba(65, 86, 152, 0.45);
+  border-color: var(--nova-border-strong);
+}
+
+/* CRITICAL FIX: flex column with flex-shrink: 0 on accordions so expanded bodies never clip or overlap */
+.settings-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(140, 153, 214, 0.45) transparent;
+  scrollbar-width: thin;
+}
+
+.settings-accordion {
+  flex: 0 0 auto;
+  border: 1px solid rgba(148, 165, 224, 0.2);
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(32, 41, 70, 0.85), rgba(21, 28, 50, 0.9));
+}
+
+.settings-accordion-trigger {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 38px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 64px;
+  padding: 0.75rem 0.95rem;
+  border: 0;
+  border-radius: 15px;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settings-accordion-trigger:hover,
+.settings-accordion-trigger[aria-expanded='true'] {
+  background: rgba(115, 130, 213, 0.1);
+}
+
+.settings-accordion-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: var(--nova-ice);
+  background: rgba(112, 126, 220, 0.16);
+}
+
+.settings-accordion-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.settings-accordion-trigger > span:nth-child(2) {
+  display: grid;
+  gap: 0.16rem;
+}
+
+.settings-accordion-trigger b {
+  color: var(--nova-text);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.settings-accordion-trigger small {
+  color: var(--nova-muted);
+  font-size: 0.8rem;
+}
+
+.settings-accordion-chevron {
+  display: grid;
+  place-items: center;
+  color: var(--nova-ice);
+  transition: transform 0.18s ease;
+}
+
+.settings-accordion-chevron svg {
+  width: 18px;
+  height: 18px;
+}
+
+.settings-accordion.is-open .settings-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.settings-accordion-body {
+  padding: 0.15rem 1.05rem 1.05rem;
+  border-top: 1px solid rgba(148, 165, 224, 0.12);
+  animation: settings-reveal 0.16s ease-out;
+}
+
+.settings-accordion-body > :first-child {
+  margin-top: 0.75rem;
+}
+
+@keyframes settings-reveal {
+  from {
+    opacity: 0.4;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nova-settings-account {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.35rem 0;
+}
+
+.nova-settings-avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: #e4e9ff;
+  background: linear-gradient(145deg, #4b62c2, #263366);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.nova-settings-account small {
+  color: var(--nova-teal);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.nova-settings-account h2 {
+  margin: 0.12rem 0;
+  font-size: 1.05rem;
+  color: var(--nova-text);
+}
+
+.nova-settings-account p {
+  margin: 0;
+  color: var(--nova-muted);
+  font-size: 0.86rem;
+}
+
+.settings-accordion-copy,
+.settings-history-summary p,
+.settings-privacy-copy p {
+  margin: 0.35rem 0;
+  color: var(--nova-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.settings-privacy-copy h3,
+.settings-history-summary h3 {
+  margin: 0.9rem 0 0.35rem;
+  color: var(--nova-text);
+  font-size: 0.9rem;
+}
+
+.settings-privacy-copy ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.3rem 0;
+  padding-inline-start: 1.25rem;
+  color: var(--nova-muted);
+  font-size: 0.85rem;
+}
+
+.settings-device-card h2 {
+  margin: 0.25rem 0;
+  color: var(--nova-text);
+  font-size: 1.12rem;
+}
+
+.settings-device-card p,
+.settings-device-meta {
+  color: var(--nova-muted);
+  font-size: 0.86rem;
+}
+
+.settings-device-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  margin-top: 0.4rem;
+}
+
+.settings-danger {
+  color: var(--nova-danger) !important;
+  border-color: var(--nova-danger-border) !important;
+}
+
+.settings-inline-link {
+  padding: 0;
+  border: 0;
+  color: var(--nova-ice);
+  background: transparent;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.settings-notifications-embedded .notifications-page {
+  width: 100%;
+  margin: 0;
+}
+
+.settings-notifications-embedded .feature-heading {
+  display: none;
+}
+
+.settings-notifications-embedded .notification-list {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.settings-modal-footer {
+  flex: none;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid rgba(148, 165, 224, 0.14);
+  color: var(--nova-muted);
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* Settings -> History & Diagnostics Page */
+.nova-settings-history {
+  width: min(100%, 920px) !important;
+  margin: 0 auto !important;
+}
+
+.nova-history-card {
+  padding: 0.5rem 1.5rem 1.25rem;
+  border: 1px solid rgba(145, 156, 219, 0.34);
+  border-radius: 22px;
+  background: var(--nova-surface);
+  box-shadow: var(--nova-shadow);
+}
+
+.nova-history-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(153, 165, 217, 0.16);
+}
+
+.nova-history-section h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.12rem;
+  color: var(--nova-text);
+}
+
+.nova-history-section p {
+  margin: 0;
+  color: var(--nova-muted);
+  font-size: 0.92rem;
+}
+
+.nova-settings-footnote {
+  margin: 1.1rem 0 0;
+  color: var(--nova-subtle);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .topbar-nav-link span {
+    font-size: 0.8rem;
+  }
+  .topbar-nav-link {
+    padding: 0.42rem 0.65rem;
+  }
+  .app-shell-nova .device-chip-status,
+  .app-shell-nova .device-chip-separator {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .app-shell-nova {
+    grid-template-rows: 68px minmax(0, 1fr);
+    padding-bottom: 76px;
+  }
+
+  .app-shell-nova .app-topbar {
+    min-height: 68px;
+    padding: 0 1rem;
+  }
+
+  .topbar-nav {
+    display: none;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 45;
+    min-height: 68px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(148, 165, 224, 0.18);
+    background: rgba(9, 13, 28, 0.95);
+    backdrop-filter: blur(18px);
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    padding: 0.25rem;
+    color: var(--nova-subtle);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .mobile-nav-link svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .mobile-nav-link.active {
+    color: var(--nova-ice);
+  }
+
+  .app-shell-nova .chat-page-home .chat-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell-nova .chat-page-home .chat-pc-status {
+    order: -1;
+  }
+
+  .app-shell-nova .chat-page-session {
+    height: auto;
+    min-height: calc(100dvh - 165px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-shell-nova .chat-page-session .chat-pc-status {
+    display: none;
+  }
+
+  .app-shell-nova .chat-page-session .chat-transcript {
+    flex: 1;
+    max-height: 58dvh;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell-nova .app-topbar {
+    min-height: 64px;
+    padding: 0 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .app-shell-nova .nova-shell-brand {
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+    gap: 0.42rem;
+  }
+
+  .app-shell-nova .nova-shell-brand svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .topbar-right-group {
+    gap: 0.35rem;
+  }
+
+  .app-shell-nova .icon-action {
+    width: 34px;
+    height: 34px;
+  }
+
+  .app-shell-nova .icon-action svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .app-shell-nova .account-initials {
+    font-size: 0.72rem;
+  }
+
+  .app-shell-nova .device-chip {
+    max-width: 112px;
+    min-height: 34px;
+    padding: 0.28rem 0.55rem;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+  }
+
+  .app-shell-nova .device-chip-name {
+    max-width: 60px;
+  }
+
+  .app-shell-nova .chat-composer-modern {
+    grid-template-columns: 36px minmax(0, 1fr) 44px;
+    gap: 0.45rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .app-shell-nova .chat-composer-modern textarea {
+    min-height: 58px;
+    padding: 0.35rem 0.15rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .app-shell-nova .chat-add-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .app-shell-nova .chat-send-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .app-shell-nova .chat-home-suggestions {
+    justify-content: stretch;
+  }
+
+  .app-shell-nova .chat-suggestion {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .nova-history-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nova-history-section .nova-primary-link {
+    width: 100%;
+  }
+
+  .settings-modal-backdrop {
+    align-items: flex-end;
+    padding: 0.5rem;
+  }
+
+  .settings-modal {
+    border-radius: 20px;
+    max-height: 90dvh;
+  }
+
+  .settings-home-button span {
+    display: none;
+  }
+}
