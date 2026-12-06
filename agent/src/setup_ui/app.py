@@ -38,19 +38,19 @@ def _launch_service_process() -> None:
 
 
 def _stop_existing_agent() -> None:
-    """Best-effort stop; releases are immutable and do not replace mapped files."""
+    """Stop older agent processes without terminating this installer process."""
     try:
-        subprocess.run(
-            ["taskkill.exe", "/IM", "SmartPCTechnicianAgent.exe", "/T", "/F"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-            timeout=10,
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-        )
-    except (OSError, subprocess.SubprocessError):
-        # The installer deploys each build into its own hash-specific directory,
-        # so a running older process cannot lock files in the new release.
+        import psutil
+
+        for process in psutil.process_iter(["pid", "name"]):
+            try:
+                if process.info["pid"] != os.getpid() and (process.info["name"] or "").casefold() == "smartpctechnicianagent.exe":
+                    process.terminate()
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                continue
+    except (ImportError, OSError):
+        # New releases use immutable directories, so stopping an old process is
+        # optional and must never prevent the installer from registering itself.
         pass
 
 
